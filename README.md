@@ -49,12 +49,18 @@ endpoint protections enabled) on Windows 11:
   `init_spoof()` allocated the Patch blob with an RWX `VirtualAlloc` (`unbacked_rwx`,
   `allocate_shellcode`). Fixed by executing the embedded patch blob directly from
   the BOF image (no RWX allocation).
+- HTTPS listener payload (`Havoc` `Https` listener, port 443), YARA-patched at
+  `0xc31` (656 rules -> 0 matches), stage1 -> Havoc session, no Elastic alert.
+- SMB pivot: `Smb` listener (`Pipe Name: msagent`), YARA-patched payload opened
+  the named pipe; `pivot connect 127.0.0.1 msagent` from the HTTPS session
+  connected to the pivot agent (child session) with no Elastic alert.
 
 ## Status
 
 - [x] `loader/load_payload.c` + `build_bof.bat` + `loader/bof_loader.py`
 - [x] `stage1/agent.py`
 - [x] Validated against Elastic Defend (Detection mode) with patched Havoc payload
-- [ ] C2 HTTPS redirector + SMB fallback config
+- [x] HTTPS listener payload (443) and SMB pivot fallback validated against Elastic
+- [ ] C2 external redirector (Caddy/Nginx) in front of the HTTPS listener
 - [ ] Validation script (Elastic alerts before/after, cleanup)
 - [ ] Optional kernel BYOVD phase (separate repo/module; parked)
