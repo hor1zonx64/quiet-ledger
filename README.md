@@ -77,7 +77,8 @@ Lab validation (isolated Windows 10 22H2): the agent fetched/copied the driver,
 verified its SHA-256, created and started `WinSysInfo`, executed `pskd.x64.o`
 via `bof_loader.py`, swapped the LSASS token into the target `cmd.exe`
 (`whoami` -> `nt authority\system`), deleted the service, and scheduled the
-staged driver file for deletion on reboot.
+staged driver file for deletion on reboot. No Elastic Defend or Windows
+Defender alert was reported during this integrated stage test.
 
 ## Status
 
