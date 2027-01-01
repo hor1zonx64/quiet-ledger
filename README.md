@@ -85,7 +85,8 @@ Remote-fetch path was also validated: `byovd_agent.py` downloaded
 loaded the service, ran the BOF (`PID cmd.exe` matched the visible elevated
 `cmd.exe`), swapped the LSASS token (`whoami` -> `nt authority\system`),
 deleted the service, and scheduled the staged driver file for deletion on
-reboot.
+reboot. No Elastic Defend (Kibana) alert and no Windows Defender alert was
+detected for this remote-fetch run.
 
 ## Status
 
