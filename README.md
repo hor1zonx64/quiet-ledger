@@ -80,6 +80,13 @@ via `bof_loader.py`, swapped the LSASS token into the target `cmd.exe`
 staged driver file for deletion on reboot. No Elastic Defend or Windows
 Defender alert was reported during this integrated stage test.
 
+Remote-fetch path was also validated: `byovd_agent.py` downloaded
+`WinSysInfo.sys` over HTTP from a local staging server, verified the SHA-256,
+loaded the service, ran the BOF (`PID cmd.exe` matched the visible elevated
+`cmd.exe`), swapped the LSASS token (`whoami` -> `nt authority\system`),
+deleted the service, and scheduled the staged driver file for deletion on
+reboot.
+
 ## Status
 
 - [x] `loader/load_payload.c` + `build_bof.bat` + `loader/bof_loader.py`
