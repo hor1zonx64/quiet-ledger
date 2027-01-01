@@ -97,6 +97,14 @@ matched the target `cmd.exe` PID, swapped the token (`whoami` ->
 `nt authority\system`), and produced no Elastic Defend or Windows Defender
 alert in the test window.
 
+Cross-VM staging was also validated with the driver hosted on a Kali VM
+(`192.168.21.73:8080`): the Windows VM (`192.168.9.186`) fetched
+`WinSysInfo.sys` over HTTP (Kali server log: `GET /WinSysInfo.sys HTTP/1.1 200`),
+verified the SHA-256, loaded the service, applied the runtime offsets, swapped
+the token (`whoami` -> `nt authority\system`), and cleaned up the service and
+staged file. No Elastic Defend or Windows Defender alert was observed during
+this real-staging run either.
+
 ## Status
 
 - [x] `loader/load_payload.c` + `build_bof.bat` + `loader/bof_loader.py`
