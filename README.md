@@ -68,8 +68,11 @@ cleanup path and the driver file is scheduled for deletion on reboot.
 python.exe stage1\byovd_agent.py <driver_url_or_local_path> --target cmd.exe --source lsass.exe
 ```
 
-The tested driver binary is not stored in this repository; only the BOF and
-agent code are included. Use only in a disposable snapshot with a target
+The BOF accepts EPROCESS offsets at runtime (`i:<links> i:<token> i:<image>`),
+and `byovd_agent.py` selects a build profile automatically (validated for
+Windows 10 22H2 build 19045) or accepts `--offsets links,token,image` for other
+builds. The tested driver binary is not stored in this repository; only the BOF
+and agent code are included. Use only in a disposable snapshot with a target
 `cmd.exe` window already open. See the private `badnuts` lab for driver
 provenance and detection notes.
 
