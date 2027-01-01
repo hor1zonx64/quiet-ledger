@@ -91,6 +91,12 @@ deleted the service, and scheduled the staged driver file for deletion on
 reboot. No Elastic Defend (Kibana) alert and no Windows Defender alert was
 detected for this remote-fetch run.
 
+The runtime-offset path was validated on Windows 10 22H2 build 19045: the
+agent selected `links=0x448 token=0x4B8 image=0x5A8`, passed them to the BOF,
+matched the target `cmd.exe` PID, swapped the token (`whoami` ->
+`nt authority\system`), and produced no Elastic Defend or Windows Defender
+alert in the test window.
+
 ## Status
 
 - [x] `loader/load_payload.c` + `build_bof.bat` + `loader/bof_loader.py`
